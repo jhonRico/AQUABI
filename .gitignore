@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+.vscode/
+*.user
+*.suo
+*.log
+appsettings.Development.json
+.DS_Store
+Thumbs.db
+# Configuración local con credenciales
+src/Presentation.API/appsettings.json
+src/Presentation.API/appsettings.Development.json
