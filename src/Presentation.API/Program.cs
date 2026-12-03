@@ -3,8 +3,7 @@ using Infrastructure;
 using Core.Application.Exceptions;
 using Core.Application.Features.Productos.Services;
 using Core.Application.Features.Productos.DTOs;
-using Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
