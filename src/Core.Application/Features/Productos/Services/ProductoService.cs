@@ -54,11 +54,9 @@ public class ProductoService
     await _repository.GuardarCambiosAsync();
 }
 
-
 public async Task<List<Producto>> ObtenerTodosAsync()
 {
     return await _repository.ObtenerTodosAsync();
 }
-
 
 }
