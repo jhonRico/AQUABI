@@ -110,3 +110,72 @@ Por seguridad, no se deben publicar contraseñas ni credenciales de conexión en
 ---
 
 **Proyecto académico AQUABI – Desarrollo de Aplicaciones Web.**
+
+
+## Requisitos previos
+
+Para ejecutar y compilar AQUABI se requiere tener instalado:
+
+- .NET SDK 10.0 o superior.
+- PostgreSQL.
+- Git.
+- Visual Studio Code o Visual Studio (recomendado).
+
+## Clonar el repositorio
+
+Abrir una terminal de PowerShell y ejecutar:
+
+```powershell
+git clone https://github.com/jhonRico/AQUABI.git
+```
+
+Ingresar a la carpeta del proyecto:
+
+```powershell
+cd AQUABI
+```
+
+## Compilar la solución
+
+Desde la carpeta raíz del proyecto, ejecutar:
+
+```powershell
+dotnet build AQUABI.slnx
+```
+
+Este comando compila los cuatro proyectos de la solución:
+
+- Core.Domain
+- Core.Application
+- Infrastructure
+- Presentation.API
+
+Si la compilación finaliza correctamente, se mostrará el mensaje `Compilación realizada correctamente`.
+
+## Configuración de la conexión a PostgreSQL
+
+Antes de ejecutar la API, configurar la cadena de conexión a PostgreSQL en el archivo local `appsettings.json`, dentro de `src/Presentation.API`.
+
+Este archivo contiene la configuración de conexión a la base de datos y no debe publicarse con credenciales personales.
+
+## Ejecutar la API
+
+Desde la carpeta raíz de AQUABI, ejecutar:
+
+```powershell
+dotnet run --project src/Presentation.API
+```
+
+La API iniciará en la dirección local indicada por la terminal.
+
+## Probar el manejo de excepciones
+
+Para verificar el middleware de manejo global de excepciones mediante Postman, utilizar las siguientes solicitudes GET:
+
+| Endpoint | Respuesta esperada |
+|---|---|
+| `/prueba-error-404` | 404 Not Found |
+| `/prueba-error-400` | 400 Bad Request |
+| `/prueba-error-500` | 500 Internal Server Error |
+
+Las respuestas utilizan el formato `application/problem+json`, basado en RFC 7807.
