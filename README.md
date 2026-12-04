@@ -97,8 +97,31 @@ Ingresar a la carpeta del proyecto:
 ```powershell
 cd AQUABI
 ```
+## 10. Aplicar migraciones de Entity Framework Core
 
-## 10. Compilar la solución
+Una vez configurada la conexión a PostgreSQL en `appsettings.json`, ejecutar desde la carpeta raíz del proyecto:
+
+```powershell
+dotnet ef database update --project src/Infrastructure --startup-project src/Presentation.API
+```
+
+Este comando aplica las migraciones existentes y crea o actualiza la estructura de la base de datos AQUABI.
+
+Si el comando `dotnet ef` no está disponible, instalar la herramienta mediante:
+
+```powershell
+dotnet tool install --global dotnet-ef
+```
+
+Si ya está instalada, actualizarla mediante:
+
+```powershell
+dotnet tool update --global dotnet-ef
+```
+
+**Importante:** PostgreSQL debe estar instalado y en ejecución, y la base de datos indicada en `DefaultConnection` debe estar disponible.
+
+## 11. Compilar la solución
 
 Desde la carpeta raíz del proyecto, ejecutar:
 
@@ -115,7 +138,7 @@ Este comando restaura las dependencias necesarias y compila los cuatro proyectos
 
 Si la compilación finaliza correctamente, se mostrará el resultado de compilación exitosa y no habrá errores.
 
-## 11. Configuración de la base de datos
+## 12. Configuración de la base de datos
 
 Antes de ejecutar la API, es necesario configurar la conexión a PostgreSQL.
 
@@ -127,7 +150,7 @@ Se debe ajustar la cadena de conexión con los datos correspondientes a la insta
 
 **Importante:** este archivo está excluido del repositorio por seguridad. Cada desarrollador debe configurar sus propias credenciales y no publicar contraseñas ni datos sensibles.
 
-## 12. Ejecutar la API
+## 13. Ejecutar la API
 
 Desde la carpeta raíz de AQUABI, ejecutar:
 
@@ -141,7 +164,7 @@ En el entorno de desarrollo utilizado para las pruebas:
 
 `http://localhost:5111`
 
-## 13. Endpoints disponibles
+## 14. Endpoints disponibles
 
 | Método | Endpoint | Descripción |
 |---|---|---|
@@ -153,7 +176,7 @@ En el entorno de desarrollo utilizado para las pruebas:
 | GET | `/prueba-error-400` | Probar InvalidOperationException. |
 | GET | `/prueba-error-500` | Probar el manejo de excepciones generales. |
 
-## 14. Pruebas del manejo de excepciones
+## 15. Pruebas del manejo de excepciones
 
 Para verificar el middleware de manejo global de excepciones mediante Postman, utilizar las siguientes solicitudes GET:
 
@@ -165,7 +188,7 @@ Para verificar el middleware de manejo global de excepciones mediante Postman, u
 
 Las respuestas utilizan el formato `application/problem+json`, basado en RFC 7807.
 
-## 15. Repositorio
+## 16. Repositorio
 
 Código fuente disponible en GitHub:
 
