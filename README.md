@@ -32,7 +32,7 @@ La solución está organizada en cuatro proyectos, siguiendo el enfoque de arqui
 | Infrastructure | Implementa la persistencia, configuración de Entity Framework y repositorios. |
 | Presentation.API | Expone los endpoints HTTP para interactuar con la aplicación. |
 
-### 5. Funcionalidades implementadas
+## 5. Funcionalidades implementadas
 
 - Registro de productos.
 - Consulta de productos.
@@ -75,53 +75,16 @@ Migraciones registradas:
 - AddCategorias
 - SeedDatosIniciales
 
-## 8. Ejecución del proyecto
+## 8. Requisitos previos
 
-Desde la carpeta raíz de la solución:
+Para clonar, compilar y ejecutar AQUABI se requiere tener instalado:
 
-```powershell
-dotnet build AQUABI.slnx
-```
-
-Para ejecutar la API:
-
-```powershell
-dotnet run --project src/Presentation.API
-```
-
-La API queda disponible en:
-
-`http://localhost:5111`
-
-## 9. Endpoints disponibles
-
-| Método | Endpoint | Descripción |
-|---|---|---|
-| POST | /productos | Registrar un producto. |
-| GET | /productos | Consultar productos activos. |
-| DELETE | /productos/{id} | Realizar eliminación lógica. |
-
-## 10. Configuración de la base de datos
-
-La conexión a PostgreSQL se configura mediante la cadena `DefaultConnection` en `appsettings.json`.
-
-Por seguridad, no se deben publicar contraseñas ni credenciales de conexión en este archivo de documentación.
-
----
-
-**Proyecto académico AQUABI – Desarrollo de Aplicaciones Web.**
-
-
-## Requisitos previos
-
-Para ejecutar y compilar AQUABI se requiere tener instalado:
-
-- .NET SDK 10.0 o superior.
-- PostgreSQL.
 - Git.
+- .NET SDK 10.0.
+- PostgreSQL.
 - Visual Studio Code o Visual Studio (recomendado).
 
-## Clonar el repositorio
+## 9. Clonar el repositorio
 
 Abrir una terminal de PowerShell y ejecutar:
 
@@ -135,7 +98,7 @@ Ingresar a la carpeta del proyecto:
 cd AQUABI
 ```
 
-## Compilar la solución
+## 10. Compilar la solución
 
 Desde la carpeta raíz del proyecto, ejecutar:
 
@@ -143,22 +106,28 @@ Desde la carpeta raíz del proyecto, ejecutar:
 dotnet build AQUABI.slnx
 ```
 
-Este comando compila los cuatro proyectos de la solución:
+Este comando restaura las dependencias necesarias y compila los cuatro proyectos de la solución:
 
 - Core.Domain
 - Core.Application
 - Infrastructure
 - Presentation.API
 
-Si la compilación finaliza correctamente, se mostrará el mensaje `Compilación realizada correctamente`.
+Si la compilación finaliza correctamente, se mostrará el resultado de compilación exitosa y no habrá errores.
 
-## Configuración de la conexión a PostgreSQL
+## 11. Configuración de la base de datos
 
-Antes de ejecutar la API, configurar la cadena de conexión a PostgreSQL en el archivo local `appsettings.json`, dentro de `src/Presentation.API`.
+Antes de ejecutar la API, es necesario configurar la conexión a PostgreSQL.
 
-Este archivo contiene la configuración de conexión a la base de datos y no debe publicarse con credenciales personales.
+La cadena de conexión `DefaultConnection` se configura en el archivo local `appsettings.json`, ubicado en:
 
-## Ejecutar la API
+`src/Presentation.API/appsettings.json`
+
+Se debe ajustar la cadena de conexión con los datos correspondientes a la instancia local de PostgreSQL.
+
+**Importante:** este archivo está excluido del repositorio por seguridad. Cada desarrollador debe configurar sus propias credenciales y no publicar contraseñas ni datos sensibles.
+
+## 12. Ejecutar la API
 
 Desde la carpeta raíz de AQUABI, ejecutar:
 
@@ -166,16 +135,42 @@ Desde la carpeta raíz de AQUABI, ejecutar:
 dotnet run --project src/Presentation.API
 ```
 
-La API iniciará en la dirección local indicada por la terminal.
+La API iniciará en la dirección local indicada en la terminal.
 
-## Probar el manejo de excepciones
+En el entorno de desarrollo utilizado para las pruebas:
+
+`http://localhost:5111`
+
+## 13. Endpoints disponibles
+
+| Método | Endpoint | Descripción |
+|---|---|---|
+| POST | `/productos` | Registrar un producto. |
+| GET | `/productos` | Consultar productos activos. |
+| DELETE | `/productos/{id}` | Realizar eliminación lógica. |
+| GET | `/prueba-error` | Probar el manejo de errores 404. |
+| GET | `/prueba-error-404` | Probar KeyNotFoundException. |
+| GET | `/prueba-error-400` | Probar InvalidOperationException. |
+| GET | `/prueba-error-500` | Probar el manejo de excepciones generales. |
+
+## 14. Pruebas del manejo de excepciones
 
 Para verificar el middleware de manejo global de excepciones mediante Postman, utilizar las siguientes solicitudes GET:
 
-| Endpoint | Respuesta esperada |
-|---|---|
-| `/prueba-error-404` | 404 Not Found |
-| `/prueba-error-400` | 400 Bad Request |
-| `/prueba-error-500` | 500 Internal Server Error |
+| Endpoint | Excepción | Respuesta esperada |
+|---|---|---|
+| `/prueba-error-404` | KeyNotFoundException | 404 Not Found |
+| `/prueba-error-400` | InvalidOperationException | 400 Bad Request |
+| `/prueba-error-500` | Exception general | 500 Internal Server Error |
 
 Las respuestas utilizan el formato `application/problem+json`, basado en RFC 7807.
+
+## 15. Repositorio
+
+Código fuente disponible en GitHub:
+
+https://github.com/jhonRico/AQUABI
+
+---
+
+**Proyecto académico AQUABI – Desarrollo de Aplicaciones Web.**
